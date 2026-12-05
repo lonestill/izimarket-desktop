@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>IziMarket DMG</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1320px;
+        height: 800px;
+        overflow: hidden;
+        background: #f3f8f4;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+        color: #14251c;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      .dmg {
+        position: relative;
+        width: 1320px;
+        height: 800px;
+        overflow: hidden;
+        background:
+          radial-gradient(900px 430px at 50% -14%, rgba(0, 190, 120, 0.13), transparent 70%),
+          radial-gradient(620px 420px at 104% 112%, rgba(0, 145, 98, 0.07), transparent 72%),
+          radial-gradient(560px 380px at -4% 108%, rgba(0, 145, 98, 0.055), transparent 72%),
+          linear-gradient(180deg, #f8fbf9 0%, #f2f8f4 50%, #eaf3ed 100%);
+      }
+      .dmg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+        opacity: 0.035;
+        mix-blend-mode: multiply;
+      }
+      .dmg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        box-shadow: inset 0 0 170px rgba(34, 74, 52, 0.06);
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(18, 74, 48, 0.13) 1px, transparent 1.25px);
+        background-size: 30px 30px;
+        -webkit-mask-image: radial-gradient(760px 520px at 50% 50%, #000 0%, transparent 78%);
+        mask-image: radial-gradient(760px 520px at 50% 50%, #000 0%, transparent 78%);
+        opacity: 0.48;
+      }
+      .app-halo {
+        position: absolute;
+        left: 360px;
+        top: 400px;
+        width: 440px;
+        height: 440px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 190, 120, 0.15) 0%,
+          rgba(0, 190, 120, 0.055) 44%,
+          transparent 70%
+        );
+        filter: blur(1px);
+      }
+      .header {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .brand__logo {
+        width: 76px;
+        height: 76px;
+        display: block;
+        filter: drop-shadow(0 14px 26px rgba(9, 42, 27, 0.18));
+      }
+      .brand__name {
+        font-size: 43px;
+        font-weight: 650;
+        letter-spacing: -0.035em;
+        line-height: 1;
+        color: #0e2319;
+      }
+      .brand__sub {
+        margin-top: 8px;
+        font-size: 23px;
+        font-weight: 450;
+        color: #63786b;
+        letter-spacing: 0.015em;
+        line-height: 1;
+      }
+      .arrow {
+        position: absolute;
+        left: 500px;
+        top: 344px;
+        width: 320px;
+        height: 112px;
+        filter: drop-shadow(0 1px 1px rgba(12, 92, 60, 0.12));
+      }
+      .hint {
+        position: absolute;
+        top: 620px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: #53685c;
+        font-size: 28px;
+        font-weight: 430;
+        letter-spacing: 0.005em;
+      }
+      .hint strong {
+        color: #12261c;
+        font-weight: 560;
+      }
+      .hint em {
+        font-style: normal;
+        color: #0b7a52;
+        font-weight: 560;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dmg">
+      <div class="grid"></div>
+      <div class="app-halo"></div>
+
+      <div class="header">
+        <div class="brand">
+          <img class="brand__logo" src="/src-tauri/icons/icon.png" alt="" />
+          <div>
+            <div class="brand__name">IziMarket</div>
+            <div class="brand__sub">Клиент продавца</div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="arrow" viewBox="0 0 320 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="arrowGradient" x1="16" y1="56" x2="288" y2="56" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0a6d49" stop-opacity="0.45" />
+            <stop offset="0.45" stop-color="#0e9b64" />
+            <stop offset="1" stop-color="#1ec284" />
+          </linearGradient>
+        </defs>
+        <path d="M 16 56 H 272" stroke="url(#arrowGradient)" stroke-width="4" stroke-linecap="round" />
+        <path d="M 250 34 L 290 56 L 250 78" stroke="#12a56c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+
+      <div class="hint">
+        Перетащите <strong>IziMarket</strong> в папку <em>Applications</em>
+      </div>
+    </div>
+  </body>
+</html>
